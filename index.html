@@ -1291,8 +1291,8 @@
     </footer>
 
     <script src="assets/js/main.min.js"></script>
-    <script src="group-site/data/publications.js"></script>
-    <script src="group-site/data/team.js"></script>
+    <script src="group-site/data/publications.js?v=9949e052"></script>
+    <script src="group-site/data/team.js?v=b6e5c026"></script>
 
     <script>
       (function () {
@@ -1438,7 +1438,12 @@
 
             var logoInner;
             if (p.media && p.media.type === 'video' && p.media.src) {
-              var posterAttr = p.media.src.indexOf('lookstep-demo.mp4') !== -1 ? ' poster="paper-logo/lookstep.jpg"' : '';
+              var posterAttr = '';
+              if (p.media.src.indexOf('lookstep-demo.mp4') !== -1) {
+                posterAttr = ' poster="paper-logo/lookstep.jpg"';
+              } else if (p.media.src.indexOf('harnessvln.mp4') !== -1) {
+                posterAttr = ' poster="paper-logo/harnessvln-poster.jpg"';
+              }
               logoInner = '<video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + p.media.src + '" aria-label="' + p.title.replace(/"/g, '&quot;') + '"></video>';
             } else if (p.media && p.media.src) {
               logoInner = '<img src="' + p.media.src + '" alt="' + p.title.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">';
