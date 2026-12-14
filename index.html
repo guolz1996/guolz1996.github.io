@@ -1291,7 +1291,7 @@
     </footer>
 
     <script src="assets/js/main.min.js"></script>
-    <script src="group-site/data/publications.js?v=9949e052"></script>
+    <script src="group-site/data/publications.js?v=ab7a7102"></script>
     <script src="group-site/data/team.js?v=b6e5c026"></script>
 
     <script>
@@ -1444,7 +1444,7 @@
               } else if (p.media.src.indexOf('harnessvln.mp4') !== -1) {
                 posterAttr = ' poster="paper-logo/harnessvln-poster.jpg"';
               }
-              logoInner = '<video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + p.media.src + '" aria-label="' + p.title.replace(/"/g, '&quot;') + '"></video>';
+              logoInner = '<video autoplay muted loop playsinline preload="metadata"' + posterAttr + ' src="' + p.media.src + '" aria-label="' + p.title.replace(/"/g, '&quot;') + '"></video>';
             } else if (p.media && p.media.src) {
               logoInner = '<img src="' + p.media.src + '" alt="' + p.title.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">';
             } else {
@@ -1465,28 +1465,34 @@
               videoObserver.disconnect();
               videoObserver = null;
             }
-            var videos = Array.from(container.querySelectorAll('video[data-src]'));
+            var videos = Array.from(container.querySelectorAll('video'));
             if (!videos.length) return;
             if ('IntersectionObserver' in window) {
               videoObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                   var v = entry.target;
                   if (entry.isIntersecting) {
-                    if (!v.getAttribute('src') && v.getAttribute('data-src')) {
-                      v.preload = 'auto';
-                      v.src = v.getAttribute('data-src');
-                    }
+                    v.muted = true;
                     var pr = v.play();
                     if (pr && typeof pr.catch === 'function') pr.catch(function () {});
                   } else if (!v.paused) {
                     v.pause();
                   }
                 });
-              }, { rootMargin: '120px 0px', threshold: 0.1 });
-              videos.forEach(function (v) { videoObserver.observe(v); });
+              }, { rootMargin: '250px 0px', threshold: 0.05 });
+              videos.forEach(function (v) {
+                v.addEventListener('canplay', function () {
+                  if (v.paused) {
+                    v.muted = true;
+                    var pr = v.play();
+                    if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+                  }
+                }, { once: true });
+                videoObserver.observe(v);
+              });
             } else {
               videos.forEach(function (v) {
-                v.src = v.getAttribute('data-src');
+                v.muted = true;
                 var pr = v.play();
                 if (pr && typeof pr.catch === 'function') pr.catch(function () {});
               });
