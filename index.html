@@ -25,10 +25,8 @@
 <link rel="stylesheet" href="assets/css/academicons.css"/>
 <link rel="stylesheet" href="assets/css/accent-enhancements.css"/>
 <link rel="stylesheet" href="assets/css/site-theme.css"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap"></noscript>
 
 <style>
   :root {
@@ -1440,9 +1438,10 @@
 
             var logoInner;
             if (p.media && p.media.type === 'video' && p.media.src) {
-              logoInner = '<video autoplay muted loop playsinline preload="metadata" aria-label="' + p.title.replace(/"/g, '&quot;') + '"><source src="' + p.media.src + '" type="video/mp4"></video>';
+              var posterAttr = p.media.src.indexOf('lookstep-demo.mp4') !== -1 ? ' poster="paper-logo/lookstep.png"' : '';
+              logoInner = '<video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + p.media.src + '" aria-label="' + p.title.replace(/"/g, '&quot;') + '"></video>';
             } else if (p.media && p.media.src) {
-              logoInner = '<img src="' + p.media.src + '" alt="' + p.title.replace(/"/g, '&quot;') + '" loading="lazy">';
+              logoInner = '<img src="' + p.media.src + '" alt="' + p.title.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">';
             } else {
               logoInner = '<div class="sp-pub-logo-placeholder">' + venue + '</div>';
             }
@@ -1453,6 +1452,40 @@
                 textBlock +
               '</li>'
             );
+          }
+
+          var videoObserver = null;
+          function observePubVideos() {
+            if (videoObserver) {
+              videoObserver.disconnect();
+              videoObserver = null;
+            }
+            var videos = Array.from(container.querySelectorAll('video[data-src]'));
+            if (!videos.length) return;
+            if ('IntersectionObserver' in window) {
+              videoObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                  var v = entry.target;
+                  if (entry.isIntersecting) {
+                    if (!v.getAttribute('src') && v.getAttribute('data-src')) {
+                      v.preload = 'auto';
+                      v.src = v.getAttribute('data-src');
+                    }
+                    var pr = v.play();
+                    if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+                  } else if (!v.paused) {
+                    v.pause();
+                  }
+                });
+              }, { rootMargin: '120px 0px', threshold: 0.1 });
+              videos.forEach(function (v) { videoObserver.observe(v); });
+            } else {
+              videos.forEach(function (v) {
+                v.src = v.getAttribute('data-src');
+                var pr = v.play();
+                if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+              });
+            }
           }
 
           function render() {
@@ -1484,6 +1517,7 @@
               var sorted = list.slice().sort(function (a, b) { return b.year - a.year; });
               container.innerHTML = '<ul class="sp-pub-list">' + sorted.map(function (p) { return renderItem(p, showLogo); }).join('') + '</ul>';
             }
+            observePubVideos();
           }
 
           render();
