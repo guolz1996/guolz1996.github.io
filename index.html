@@ -143,7 +143,7 @@
     color: var(--sp-text) !important;
   }
 
-  /* Sticky Masthead: Right-aligned navigation links */
+  /* Sticky Masthead: Brand name on left, navigation links right-aligned */
   body.guolz-site.page-home .masthead {
     position: sticky;
     top: 0;
@@ -160,6 +160,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
+  }
+
+  body.guolz-site.page-home .masthead__brand {
+    flex: 0 0 auto;
+    font-family: var(--sp-font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--sp-heading) !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: color 0.18s ease;
+  }
+
+  body.guolz-site.page-home .masthead__brand:hover {
+    color: var(--sp-accent) !important;
   }
 
   body.guolz-site.page-home .masthead__inner-wrap::after {
@@ -980,9 +997,10 @@
 
   <body class="guolz-site page-home">
 
-    <!-- Sticky Masthead: Right-Aligned Navigation Links -->
+    <!-- Sticky Masthead: Brand Name Left, Navigation Links Right -->
     <div class="masthead">
       <div class="masthead__inner-wrap">
+        <a class="masthead__brand" href="#">Lan-Zhe Guo</a>
         <div class="masthead__menu">
           <nav id="site-nav" class="greedy-nav">
             <button class="hidden" aria-label="Toggle navigation menu"><div class="navicon"></div></button>
