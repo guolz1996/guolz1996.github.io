@@ -1,0 +1,35 @@
+/* Only the primary section headings use the updated type. */
+#main .page__content > h1[id] {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: 28px;
+  font-weight: 650 !important;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  color: #172033 !important;
+}
+
+/* Admissions and resources */
+#main .recruit {
+  margin: 25px 0 0;
+  border-block: 1px solid #e1e6ee;
+  padding: 14px 0 17px;
+  font: 400 16px/1.64 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+#main .recruit-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px }
+#main .recruit .recruit-links a {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+#main .recruit .recruit-links a:nth-child(n+3) { font-weight: 400; font-size: 14px }
+#main .recruit p { font-size: 14px; color: #5d6b7f !important; margin: 6px 0 0; line-height: 1.85; text-wrap: pretty }
+
+@media (max-width: 780px) {
+  #main .page__content > h1[id] { font-size: 23px }
+  #main .recruit { margin-top: 20px; padding: 10px 0 12px }
+  #main .recruit-links { gap: 3px 20px }
+  #main .recruit p { font-size: 13.5px; line-height: 1.7 }
+}
+@media (max-width: 560px) {
+  #main .recruit-links { display: grid; grid-template-columns: auto auto; gap: 1px 12px }
+}
