@@ -2,6 +2,13 @@
 <html lang="en" class="no-js">
   <head>
     <meta charset="utf-8">
+    <script>
+      const pageUrl = new URL(window.location.href);
+      if (pageUrl.searchParams.has('AspxAutoDetectCookieSupport')) {
+        pageUrl.searchParams.delete('AspxAutoDetectCookieSupport');
+        history.replaceState(history.state, '', pageUrl.href);
+      }
+    </script>
 
 <!-- begin SEO -->
 <title>Lan-Zhe Guo (郭兰哲) - Homepage</title>
