@@ -833,25 +833,6 @@
     color: var(--sp-text) !important;
   }
 
-  .sp-pub-awards {
-    margin: 0.28rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.32rem 0.45rem;
-  }
-
-  body.guolz-site.page-home .sp-pub-award {
-    display: inline-block;
-    padding: 0.06rem 0.48rem;
-    border-radius: 4px;
-    background: rgba(235, 89, 81, 0.1);
-    color: var(--sp-award) !important;
-    font-size: 0.78rem;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
   .sp-pub-links {
     display: inline-flex;
     flex-wrap: wrap;
@@ -1329,7 +1310,7 @@
     </footer>
 
     <script src="assets/js/main.min.js"></script>
-    <script src="group-site/data/publications.js?v=3957bb97"></script>
+    <script src="group-site/data/publications.js?v=23f2a809"></script>
     <script src="group-site/data/team.js?v=6befbfe1"></script>
 
     <script>
@@ -1438,23 +1419,12 @@
             var sortedLinks = sortPubLinks(p.links);
             var primaryHref = (sortedLinks[0] && sortedLinks[0].href) ? sortedLinks[0].href : '#';
             var venue = (p.badges && p.badges[0]) ? p.badges[0] : String(p.year);
-            var awards = (p.badges || []).slice(1).filter(function (b) {
-              var low = b.trim().toLowerCase();
-              return low.indexOf('ccf-') === -1 && low.indexOf('caai-') === -1 && low !== 'oral';
-            });
-
-            var awardsHtml = awards.length
-              ? '<div class="sp-pub-awards">' + awards.map(function (a) {
-                  return '<span class="sp-pub-award">' + a + '</span>';
-                }).join('') + '</div>'
-              : '';
 
             var linksHtml = sortedLinks.map(function (l) {
               return '<a href="' + l.href + '" target="_blank" rel="noopener">[' + l.label + ']</a>';
             }).join('');
 
             var notesHtml = (p.notesHtml || []).map(function (n) {
-              if (n.indexOf('百篇优秀') !== -1 && awards.some(function (b) { return b.indexOf('百篇') !== -1; })) return '';
               return '<div class="sp-pub-note">' + n + '</div>';
             }).join('');
 
@@ -1467,7 +1437,6 @@
                   '<span class="sp-pub-links">' + linksHtml + '</span>' +
                 '</div>' +
                 notesHtml +
-                awardsHtml +
               '</div>';
 
             if (!showLogo) {
