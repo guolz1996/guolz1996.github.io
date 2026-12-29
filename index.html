@@ -1004,7 +1004,7 @@
 <link rel="stylesheet" href="assets/css/home.css">
 <script src="assets/js/accent-enhancements.js" defer></script>
 <link rel="stylesheet" href="three-body/theme.css?v=b8e6582d">
-<script defer src="group-site/js/publication-media.js?v=e751fefc"></script>
+<script defer src="group-site/js/publication-media.js?v=ffd61059"></script>
 <script defer src="three-body/physics.js?v=dde55cb0"></script>
 <script defer src="three-body/observatory.js?v=f4e36183"></script>
   </head>
@@ -1386,7 +1386,7 @@
     </footer>
 
     <script src="assets/js/main.min.js"></script>
-    <script src="group-site/data/publications.js?v=57d8f3dd"></script>
+    <script src="group-site/data/publications.js?v=29d33dc8"></script>
     <script src="group-site/data/team.js?v=6befbfe1"></script>
 
     <script>
@@ -1472,6 +1472,7 @@
             { id: 'all', label: 'All Publications' }
           ];
           var activeTab = 'selected';
+          var paperSizes = '(max-width: 640px) calc(100vw - 40px), 170px';
 
           var LINK_ORDER = {
             'paper': 0,
@@ -1535,7 +1536,7 @@
               }
               logoInner = '<video muted loop playsinline preload="none"' + posterAttr + ' data-src="' + p.media.src + '" aria-label="' + p.title.replace(/"/g, '&quot;') + '"></video>';
             } else if (p.media && p.media.src) {
-              logoInner = '<img data-src="' + p.media.src + '" sizes="(max-width: 640px) calc(100vw - 40px), 170px" alt="' + p.title.replace(/"/g, '&quot;') + '" decoding="async">';
+              logoInner = '<img data-src="' + p.media.src + '" sizes="' + paperSizes + '" alt="' + p.title.replace(/"/g, '&quot;') + '" decoding="async">';
             } else {
               logoInner = '<div class="sp-pub-logo-placeholder">' + venue + '</div>';
             }
@@ -1550,6 +1551,14 @@
 
           var stopMedia;
 
+          function papersFor(tab) {
+            return PUBS.filter(function (p) {
+              if (tab === 'selected') return p.selected;
+              if (tab === 'all') return true;
+              return (p.topics || []).indexOf(tab) !== -1;
+            }).sort(function (a, b) { return b.year - a.year; });
+          }
+
           function render() {
             if (stopMedia) stopMedia();
             tabsEl.innerHTML = TABS.map(function (t) {
@@ -1557,18 +1566,20 @@
             }).join('');
 
             tabsEl.querySelectorAll('[data-tab]').forEach(function (btn) {
+              var tab = btn.getAttribute('data-tab');
+              if (tab !== activeTab && tab !== 'all') {
+                window.PublicationMedia.onIntent([btn], function () {
+                  window.PublicationMedia.prefetch(papersFor(tab), paperSizes);
+                });
+              }
               btn.addEventListener('click', function () {
-                activeTab = btn.getAttribute('data-tab');
+                activeTab = tab;
                 render();
               });
             });
 
             var showLogo = activeTab !== 'all';
-            var list = PUBS.filter(function (p) {
-              if (activeTab === 'selected') return p.selected;
-              if (activeTab === 'all') return true;
-              return (p.topics || []).indexOf(activeTab) !== -1;
-            });
+            var list = papersFor(activeTab);
 
             if (activeTab === 'all') {
               var years = Array.from(new Set(list.map(function (p) { return p.year; }))).sort(function (a, b) { return b - a; });
@@ -1577,10 +1588,9 @@
                 return '<div class="sp-pub-year">' + yr + '</div><ul class="sp-pub-list">' + items.map(function (p) { return renderItem(p, showLogo); }).join('') + '</ul>';
               }).join('');
             } else {
-              var sorted = list.slice().sort(function (a, b) { return b.year - a.year; });
-              container.innerHTML = '<ul class="sp-pub-list">' + sorted.map(function (p) { return renderItem(p, showLogo); }).join('') + '</ul>';
+              container.innerHTML = '<ul class="sp-pub-list">' + list.map(function (p) { return renderItem(p, showLogo); }).join('') + '</ul>';
             }
-            stopMedia = window.PublicationMedia.observe(container);
+            stopMedia = window.PublicationMedia.observe(container, { selected: activeTab === 'selected' });
           }
 
           render();
