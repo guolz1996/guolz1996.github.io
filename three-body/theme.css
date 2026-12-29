@@ -240,7 +240,8 @@ body.guolz-site #main {
   mask-composite:intersect;
 }
 #main .observatory::before { background-image:var(--coast-blue) }
-#main .observatory::after { background-image:var(--coast-red); opacity:0 }
+#main .observatory::after { opacity:0 }
+#main .observatory.warm-sky::after { background-image:var(--coast-red) }
 :root[data-sky=night] #main .observatory::before,
 :root[data-sky=night] #main .observatory::after { image-rendering:pixelated }
 /* Coordinates from render-coast.cjs include the sky beyond the reading column. */
