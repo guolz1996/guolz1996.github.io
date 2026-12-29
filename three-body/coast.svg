@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 130" fill="none">
+  <defs>
+    <linearGradient id="sides">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".18" stop-color="white"/>
+      <stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="foot" x2="0" y2="1">
+      <stop offset=".72" stop-color="white"/><stop offset=".81" stop-color="white" stop-opacity=".89"/>
+      <stop offset=".92" stop-color="white" stop-opacity=".19"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="width"><path fill="url(#sides)" d="M0 0h260v130H0z"/></mask>
+    <mask id="height"><path fill="url(#foot)" d="M0 0h260v130H0z"/></mask>
+    <pattern id="hatch" width="2" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+      <path d="M0 0v3" stroke="#183759" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="etch" width="3" height="2.4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3" stroke="#15304e" stroke-width=".9"/>
+    </pattern>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#db3f2a"/><stop offset="1" stop-color="#fe754a"/>
+    </linearGradient>
+    <linearGradient id="dish" x1="0" y1="0" x2=".9" y2=".2">
+      <stop stop-color="#8096ad"/><stop offset=".32" stop-color="#c0ceda"/><stop offset="1" stop-color="#fffcf5"/>
+    </linearGradient>
+    <path id="ridge" d="M0 67l11-5 6 3 7-1 3 3 9-3 5 4 4-1 8 4 6-1 12 7 9-2 12 5 9-3 24 9 12-7 8 1 14-7 5 2 4-3 5 1 12-6 5 1 6-5 3 1 9-3 6 3 5-1 4 4 8-2 6 5 12-4 11 5v44H0Z"/>
+    <path id="pine" fill="currentColor" d="M0 0l-1.4 5 .9-.5-2 4.3 1.7-.9-2.6 4.3 2.1-.7-2.8 4.5 2.8-.8-3.5 4.8 4.5-1.1v4h.8v-4L5 20l-3.6-5.1 2.8.8-3-4.6 2.2.9-2.9-4.5 1.9 1L.6 4.6l1 .7Z"/>
+    <g id="firs">
+      <use xlink:href="#pine" transform="translate(0 6) scale(.74)"/>
+      <use xlink:href="#pine" transform="translate(5 0) scale(1 1.14)"/>
+      <use xlink:href="#pine" transform="translate(9 8) scale(.68)"/>
+      <use xlink:href="#pine" transform="translate(13 4) scale(.85)"/>
+      <use xlink:href="#pine" transform="translate(17 10) scale(.6)"/>
+      <use xlink:href="#pine" transform="translate(21 2) scale(.84 1.06)"/>
+      <use xlink:href="#pine" transform="translate(25 7) scale(.82)"/>
+    </g>
+    <g id="forest">
+      <use xlink:href="#firs"/><use xlink:href="#firs" transform="translate(43 5) scale(-.6 .8)"/>
+      <use xlink:href="#firs" transform="translate(48 1) scale(1.16 1.05)"/>
+      <use xlink:href="#firs" transform="translate(81 6) scale(.73 .77)"/>
+      <path d="M0 20l21-2 21 3 16-4 25 4 17-3v32H0z" fill="currentColor"/>
+    </g>
+  </defs>
+  <g mask="url(#width)">
+    <!-- Solar disc and surveying lines -->
+    <circle cx="177" cy="47" r="22" fill="url(#sun)"/>
+    <path d="M144 52h24m-4 2h10m6 6h28m-15-2h23M151 64h43m-49 2h62" stroke="white" stroke-width=".8" opacity=".87"/>
+    <g stroke="#516d89" stroke-width=".5">
+      <path d="M35 51a70 70 0 0 1 121-21m39-10a32.5 32.5 0 0 1 14 33M42 23h14m-7-7v14m171 3h11m-5-5v10" opacity=".55"/>
+      <path d="M99 63l29-50m3 14 5-9m-92 35h-22m127-38h20m34 32h42" stroke-dasharray="2 3"/>
+      <circle cx="49" cy="23" r="1.4"/><circle cx="145" cy="19.4" r="1" fill="#516d89"/>
+    </g>
+    <g mask="url(#height)">
+      <!-- Distant ranges -->
+      <use xlink:href="#ridge" transform="translate(0 -6)" fill="#e4e9eb"/>
+      <use xlink:href="#ridge" fill="#c6d1dc"/>
+      <use xlink:href="#ridge" fill="url(#hatch)" opacity=".29"/>
+      <path fill="#fafbfb" d="M0 75l35 4 19-5 12 6 18 1 24 8 48-8 8 1 10-4 9 1 20-9 8 1 6-2 21 8 22-3v50H0Z"/>
+      <path fill="#93a9ba" d="M0 71l19 4 8-1 27 7 7-1 5 3 19 1 53 12 16-6 13-1 13-5 5 1 8-4 7 1 22-9 6 2 7-1 25 8v38H0Z"/>
+      <path fill="url(#hatch)" opacity=".63" d="M0 71l19 4 8-1 27 7 7-1 5 3 19 1 53 12 16-6 13-1 13-5 5 1 8-4 7 1 22-9 6 2 7-1 25 8v38H0Z"/>
+      <path fill="#ecf0f2" d="M0 85l58 3 47 8 40 2 19-5 26-3 46-10 24 4v37H0Z"/>
+      <g color="#516f89">
+        <use xlink:href="#forest" transform="translate(0 73) scale(.51)"/>
+        <use xlink:href="#forest" transform="translate(49 81) scale(.47)"/>
+        <use xlink:href="#forest" transform="translate(114 91) scale(.45)"/>
+        <use xlink:href="#forest" transform="translate(156 87) rotate(-5) scale(.5)"/>
+        <use xlink:href="#forest" transform="translate(204 77) scale(.62)"/>
+      </g>
+      <!-- Azimuth mount and equipment room -->
+      <g fill="#122d4e">
+        <path d="M73 101h48v7H73zm6-8h34v8H79zm8-20h19v4H87z"/>
+        <path d="M80 95l6-21h20l6 21h-4l-4-17H88l-5 17z"/>
+        <path d="M84 83h24v1.6H84zm-4 7h31v1.7H80zm12-15h8v19h-8z"/>
+        <path d="M121 103v-9l15-5 18 5v10zM52 102v-8h21v9Z"/>
+        <path d="M78 98h34m-30-2h22m22 1h11m3 0h8m-91 1h10" stroke="#d7e1e8" stroke-dasharray="2 1.4" stroke-width="1.7"/>
+      </g>
+      <path d="M82 93l21-17 7 16-22-16zm5-1l16-8m3 9-17-9m-9 1h31m-31-1v-4h30v4m33 8V74m-3 5h6m-6 1h5m-77 14V82" stroke="#122d4e" stroke-width=".8"/>
+      <!-- Prime focus feed at (124,20.29) -->
+      <g transform="translate(108 48) rotate(30)" stroke="#102e50" stroke-linejoin="round">
+        <path d="M-53 0Q-39 30 0 30T53 0Q0 20-53 0Z" fill="#edf2f5"/>
+        <path d="M-53 0Q-39 30 0 30T53 0Q0 20-53 0Z" fill="url(#hatch)"/>
+        <path d="M-52 2Q-39 25-8 28L12 29Q-8 24-13 10L-39 6ZM0 11l7 18 7-1-5-17zM30 9 16 27l7-2L40 6Z" fill="#183859" stroke-width=".4"/>
+        <g stroke-width=".9">
+          <path d="M-47 4Q-9 31 44 11M-34 8l18 20m-8-18 13 19m9-18 4 19m15-19-4 17m11-18-7 18m27-22L28 24m-37 6h20l-2 4H-8z"/>
+          <path d="M-47 8q48 48 90 3m-82-1 29 22 1-2 9 5 16-7 24-15" stroke-width="1.2"/>
+        </g>
+        <ellipse rx="53" ry="11.7" fill="url(#dish)" stroke-width="1.4"/>
+        <ellipse rx="51.2" ry="10.2" stroke-width=".5"/>
+        <ellipse rx="43" ry="7.7" stroke-width=".4"/>
+        <ellipse rx="32" ry="5.1" stroke-width=".4"/>
+        <path d="M-49-4Q0 6 47-5M-40-7Q0 3 39-7M-45 5 34-8M-32 8 24-9M-15 10 12-10M3 10 0-10m20 19L-15-10M37 7-24-9M47 4-34-8" stroke-width=".34" opacity=".73"/>
+        <path d="M-36-8 0-32 35-8M-29 9 0-32 30 9M0-32V11" stroke-width="1.15"/>
+        <path d="M-22 10 0-32 24 9M-42 6 0-32 41 6m-31 1L0-32-9 10" stroke-width=".55"/>
+        <path d="M-2.6-33h5.2v4l-1.5 1.8h-2.2l-1.5-1.8z" fill="#112c4c"/>
+        <circle cy="-32" r="1.2" fill="#ff774f" stroke="none"/>
+      </g>
+      <!-- Foreground forest -->
+      <path d="M0 101l29-4 46 5h77l108-5v35H0Z" fill="#162f4c"/>
+      <g color="#122e4c">
+        <use xlink:href="#forest" transform="translate(-20 69) rotate(9) scale(.98)"/>
+        <use xlink:href="#forest" transform="translate(27 90) rotate(7) scale(.75)"/>
+        <use xlink:href="#forest" transform="translate(93 102) scale(.83)"/>
+        <use xlink:href="#forest" transform="translate(150 91) rotate(-5) scale(.8)"/>
+        <use xlink:href="#forest" transform="translate(187 80) rotate(-7) scale(1.17)"/>
+      </g>
+      <path d="M12 106h83m6 0h85M70 110h61m-117 4h62m74 0h72M22 119h213" stroke="#b7c7d6" stroke-width=".5" opacity=".6"/>
+    </g>
+  </g>
+</svg>

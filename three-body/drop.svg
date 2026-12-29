@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 130" fill="none">
+  <defs>
+    <radialGradient id="fade">
+      <stop offset=".55" stop-color="white"/><stop offset=".82" stop-color="white" stop-opacity=".68"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edges"><ellipse cx="130" cy="66" rx="133" ry="66" fill="url(#fade)"/></mask>
+    <radialGradient id="atmosphere" cx=".5" cy=".5" r=".5">
+      <stop offset=".8" stop-color="#0a162b" stop-opacity="0"/>
+      <stop offset=".925" stop-color="#123367" stop-opacity=".34"/>
+      <stop offset=".951" stop-color="#2b64aa"/>
+      <stop offset=".959" stop-color="#8cd4ff"/>
+      <stop offset=".962" stop-color="#bfedff"/>
+      <stop offset=".965" stop-color="#468dd9" stop-opacity=".71"/>
+      <stop offset=".98" stop-color="#285694" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#1e5492" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="white"/><stop offset=".095" stop-color="#d8f6ff" stop-opacity=".96"/>
+      <stop offset=".32" stop-color="#81c6ff" stop-opacity=".46"/><stop offset="1" stop-color="#409eff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="glint">
+      <circle r="10" fill="url(#flare)"/>
+      <path d="M-15 0-1-.63 0-8 .64-.7 16 0 .64.7 0 8-.74.65Z" fill="#e5faff"/>
+      <circle r="1.45" fill="white"/>
+    </g>
+    <path id="hull" d="M77 0C53-1 5-33-25-33A33 33 0 1 0-25 33C7 33 53 1 77 0Z"/>
+    <clipPath id="mirror"><use xlink:href="#hull"/></clipPath>
+    <linearGradient id="rim" x2=".36" y2="1">
+      <stop stop-color="#fff"/><stop offset=".16" stop-color="#87abbf"/><stop offset=".35" stop-color="#ecfbff"/>
+      <stop offset=".56" stop-color="#52657a"/><stop offset=".73" stop-color="#112137"/><stop offset="1" stop-color="#9dcafb"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".38" y1="-.02" x2=".31" y2="1">
+      <stop stop-color="#bcd0e5"/><stop offset=".045" stop-color="#fff"/>
+      <stop offset=".079" stop-color="#dcf3ff"/><stop offset=".13" stop-color="#97b5d1"/>
+      <stop offset=".28" stop-color="#395779"/><stop offset=".43" stop-color="#112137"/>
+      <stop offset=".5" stop-color="#050c1a"/><stop offset=".61" stop-color="#192839"/>
+      <stop offset=".77" stop-color="#cadff1"/><stop offset=".81" stop-color="#f2faff"/>
+      <stop offset=".87" stop-color="#72899b"/><stop offset=".93" stop-color="#19273d"/>
+      <stop offset="1" stop-color="#020a17"/>
+    </linearGradient>
+    <radialGradient id="bow" cx=".27" cy=".5" r=".51" gradientTransform="matrix(.51 0 0 1 .112 0)">
+      <stop offset=".37" stop-color="#0b1526" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#253750" stop-opacity=".16"/>
+      <stop offset=".83" stop-color="#879fb3" stop-opacity=".41"/>
+      <stop offset=".94" stop-color="#e2f6ff" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#385b83" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowEdge">
+      <stop stop-color="white"/><stop offset=".13" stop-color="white"/>
+      <stop offset=".37" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bowFade"><use xlink:href="#hull" fill="url(#bowEdge)"/></mask>
+    <linearGradient id="polar" x2="0" y2="1">
+      <stop stop-color="#f6ffff"/><stop offset=".15" stop-color="#bedbfb"/>
+      <stop offset=".32" stop-color="#719ecc"/><stop offset=".47" stop-color="#204569"/>
+      <stop offset=".72" stop-color="#0f243c"/><stop offset="1" stop-color="#040a15"/>
+    </linearGradient>
+    <linearGradient id="spine">
+      <stop stop-color="#7792ad" stop-opacity="0"/><stop offset=".45" stop-color="#d0edff"/>
+      <stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#bccddd"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#edges)">
+    <!-- Distant starlight -->
+    <path stroke="#c8e6ff" opacity=".83" stroke-linecap="round" d="M18 66h.2M42 80h.1M45 54h.3M36 40h.4M50 33h.1M59 65h.1M64 42h.2M68 51h.1M72 19h.3M79 28h.1M81 33h.3M94 16h.2M105 32h.4M116 14h.3M126 19h.2M148 25h.4M170 11h.1M190 47h.3M207 26h.1M212 44h.2M223 68h.1M185 76h.1M189 68h.3M149 80h.3M208 89h.1M56 99h.2M128 93h.2M34 93h.1M200 81h.1M233 55h.4"/>
+    <path stroke="#7cb4ea" stroke-width="1.4" stroke-linecap="round" d="M37 67h.2M85 43h.1M110 25h.2M162 66h.1M197 57h.1M222 77h.2M67 87h.1"/>
+    <use xlink:href="#glint" transform="translate(59 48) scale(.43)"/>
+    <use xlink:href="#glint" transform="translate(129 29) scale(.25)"/>
+    <use xlink:href="#glint" transform="translate(178 60) scale(.38)"/>
+    <use xlink:href="#glint" transform="translate(214 62) scale(.18)"/>
+    <g transform="rotate(-8 130 101)">
+      <circle cx="129" cy="400" r="312" fill="url(#atmosphere)"/>
+      <path d="M12 123Q109 79 255 124M25 126Q134 82 242 121" stroke="#9ec8f5" stroke-width=".5" opacity=".6"/>
+      <path d="M27 123l29-8 15-3 5 1 16-5-5 3 19-4 24-1-12 2-26 3-21 6-9-1zm114-18 14 1 15-1 34 7-13-1 32 8-32-5-16-5-17 1Z" fill="#b5daf9" opacity=".48"/>
+      <ellipse cx="172" cy="103.5" rx="69" ry="11" fill="url(#flare)" opacity=".68" transform="rotate(8 172 103.5)"/>
+    </g>
+  </g>
+  <!-- A single seamless probe, mirrored sky above and curved Earth beneath -->
+  <g transform="translate(126 58) rotate(-27)">
+    <use xlink:href="#hull" fill="url(#steel)"/>
+    <g clip-path="url(#mirror)">
+      <path d="M-49-21C-13-54 23-15 77 0 32-5 8-20-22-19Q-43-19-53 4Z" fill="url(#spine)"/>
+      <path d="M-57-7C-48-37-7-24 15-16S55-1 77 0C35 1 6-11-18-12S-48-9-57 3Z" fill="#21384d" opacity=".47"/>
+      <path d="M-54 2C-46-32 15 1 77 0 39 9 2 26-35 22Q-52 18-54 2Z" fill="#040c19"/>
+      <path d="M-56-2C-42-21-26 9 1 10S54 4 77 0L45 17-22 39-57 21Z" fill="url(#polar)"/>
+      <path d="M-55-3Q-45-13-32-4C-10 9 4 17 77 0" stroke="#efffff" stroke-width=".84"/>
+      <path d="M-54-4C-39-22-26 8 2 9Q38 11 77 0" stroke="#629ad5" stroke-width=".53"/>
+      <path d="M-55 1Q-44-14-27 3T16 16Q-7 21-27 6T-55 1" fill="#fff" opacity=".72"/>
+      <path d="M-52 6l6-6 6 1-1 1 4 1-4 2 9 3-8-1 1 2-5-4-3 1zm25 5 10 5 7 1-4 1 10 2-13-1-1-2zm23 11 20-3-9 3Z" fill="#c2e0ff" opacity=".5"/>
+      <path d="M-56 10Q-39 42 21 21L-19 39-40 32Z" fill="#050c18"/>
+      <use xlink:href="#hull" fill="url(#bow)" mask="url(#bowFade)"/>
+      <path d="M-46-23Q-19-45 38-9C10-23-22-37-46-23Z" fill="white"/>
+      <path d="M-36-21C-11-28 26-3 77 0 42 0 10-8-15-16Z" fill="url(#spine)" opacity=".65"/>
+      <path d="M-34 29C-3 34 38 5 77 0 31 10-7 37-34 29Z" fill="#b1d5fc"/>
+      <path d="M-25-9h.2m15 5h.2m18 6h.3m7-5h.2m12 2h.2m-55-4h.1" stroke="#ccc" stroke-width=".7"/>
+    </g>
+    <use xlink:href="#hull" stroke="url(#rim)" stroke-width=".95" stroke-linejoin="round"/>
+    <use xlink:href="#glint" transform="translate(-18 -31) rotate(27) scale(1 .89)"/>
+    <use xlink:href="#glint" transform="translate(77 0) rotate(27) scale(.41)"/>
+    <use xlink:href="#glint" transform="translate(-47 -6) rotate(27) scale(.46)"/>
+  </g>
+</svg>

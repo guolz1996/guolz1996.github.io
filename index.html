@@ -31,7 +31,7 @@
 <link rel="icon" type="image/svg+xml" href="images/robot-favicon.svg">
 <link rel="icon" type="image/png" href="images/robot-favicon.png">
 <link rel="apple-touch-icon" href="images/robot-favicon.png">
-<meta name="theme-color" content="#714abb">
+<meta name="theme-color" content="#f3f7fb">
 <link rel="stylesheet" href="assets/css/academicons.css"/>
 <link rel="stylesheet" href="assets/css/accent-enhancements.css"/>
 <link rel="stylesheet" href="assets/css/site-theme.css"/>
@@ -986,6 +986,14 @@
 
 <link rel="stylesheet" href="assets/css/home.css">
 <script src="assets/js/accent-enhancements.js" defer></script>
+<link rel="stylesheet" href="three-body/theme.css?v=50b5983a">
+<script>
+  try {
+    if (localStorage.getItem('guolz-sky') === 'night') document.documentElement.dataset.sky = 'night';
+  } catch (_) {}
+</script>
+<script defer src="three-body/physics.js?v=dde55cb0"></script>
+<script defer src="three-body/observatory.js?v=60a92d99"></script>
   </head>
 
   <body class="guolz-site page-home">
@@ -993,13 +1001,25 @@
     <!-- Sticky Masthead: Brand Name Left, Navigation Links Right -->
     <div class="masthead">
       <div class="masthead__inner-wrap">
+        <button class="orbit-button orbit-logo" type="button" aria-label="Toggle orbital era" title="切换恒纪元与乱纪元">
+          <svg viewBox="0 0 62 44" width="56" height="40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.55" transform="rotate(-29 31 22)">
+              <ellipse cx="31" cy="17.5" rx="27.2" ry="10"/>
+              <ellipse cx="31" cy="26" rx="23.8" ry="10.3"/>
+              <g fill="currentColor" stroke="var(--paper)" stroke-width="1">
+                <circle cx="4" cy="17" r="4.1"/><circle cx="51" cy="32" r="3.3"/>
+                <circle cx="45" cy="9" r="3.7" fill="var(--sun)"/>
+              </g>
+            </g>
+          </svg>
+        </button>
         <a class="masthead__brand" href="#">Lan-Zhe Guo</a>
         <div class="masthead__menu">
           <nav id="site-nav" class="greedy-nav">
             <button class="hidden" aria-label="Toggle navigation menu"><div class="navicon"></div></button>
             <ul class="visible-links">
               <li class="masthead__menu-item"><a href="#about-me" class="is-active">About</a></li>
-              <li class="masthead__menu-item"><a href="#research" class="is-active">Research</a></li>
+              <li class="masthead__menu-item"><a href="#research">Research</a></li>
               <li class="masthead__menu-item"><a href="#news">News</a></li>
               <li class="masthead__menu-item"><a href="#publications">Publications</a></li>
               <li class="masthead__menu-item"><a href="#talks">Talks</a></li>
@@ -1007,11 +1027,18 @@
               <li class="masthead__menu-item"><a href="#awards">Awards</a></li>
               <li class="masthead__menu-item"><a href="#teaching">Teaching</a></li>
               <li class="masthead__menu-item"><a href="#students">Students</a></li>
-              <li class="masthead__menu-item"><a href="https://nju-agent.github.io/" target="_blank" rel="noopener">Our Group &#8599;</a></li>
             </ul>
             <ul class="hidden-links hidden"></ul>
           </nav>
         </div>
+        <a class="masthead__group" href="https://nju-agent.github.io/" target="_blank" rel="noopener">
+          Our Group
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+        <button class="orbit-button sky-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="深空模式">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><path d="M18 3v5m-2.5-2.5h5"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
       </div>
     </div>
 
@@ -1078,6 +1105,11 @@
               </a>
             </li>
           </ul>
+          <div class="coast" aria-hidden="true">
+            <img src="three-body/coast.svg?v=0ab5c0cc" width="260" height="130" alt="">
+            <img src="three-body/drop.svg?v=2094feb9" width="260" height="130" alt="">
+            <i></i><i></i><i></i>
+          </div>
         </div>
       </div>
 
@@ -1085,6 +1117,37 @@
       <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
         <div class="page__inner-wrap">
           <section class="page__content" itemprop="text">
+
+            <section class="observatory dawn" aria-labelledby="orbit-heading">
+              <div class="orbit-intro">
+                <div class="orbit-kicker">Research</div>
+                <h2 id="orbit-heading">AI Agents in Digital<br>and Physical Worlds</h2>
+                <p>My research interests lie in building reliable AI agents for the physical and digital worlds, primarily based on neuro-symbolic learning.</p>
+                <div class="orbit-controls" role="group" aria-label="Three-body simulation">
+                  <button class="orbit-button" type="button" data-era="stable" aria-pressed="true" title="Stable Era" lang="zh">恒纪元</button>
+                  <button class="orbit-button" type="button" data-era="chaotic" aria-pressed="false" title="Chaotic Era" lang="zh">乱纪元</button>
+                  <button type="button" class="orbit-button orbit-play" aria-label="Pause motion" title="暂停">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-width="2.5"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="orbit-button orbit-reset" aria-label="Restart simulation" title="重新开始">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="coast-horizon" aria-hidden="true">
+                <svg class="red-coast" viewBox="-40 -40 80 80" focusable="false" fill="none">
+                  <g class="coast-pivot" data-night-beacon=""></g>
+                </svg>
+              </div>
+              <div class="sky-plot" role="group" aria-label="Three gravitating stars in normalized units">
+                <canvas aria-hidden="true"></canvas>
+                <button class="star-point" type="button" aria-label="Star A" aria-describedby="star-data"></button>
+                <button class="star-point" type="button" aria-label="Star B" aria-describedby="star-data"></button>
+                <button class="star-point" type="button" aria-label="Star C" aria-describedby="star-data"></button>
+                <div id="star-data" role="tooltip" hidden></div>
+              </div>
+            </section>
 
             <!-- 1. About Me -->
             <h1 id="about-me">About Me</h1>
@@ -1094,7 +1157,7 @@
                 where I was very fortunate to be advised by professor <a href="http://cs.nju.edu.cn/liyf/" target="_blank" rel="noopener">Yu-Feng Li (李宇峰)</a>.
                 I am also a member of <a href="http://www.lamda.nju.edu.cn/" target="_blank" rel="noopener">LAMDA Group (机器学习与数据挖掘研究所)</a>,
                 which is led by professor <a href="http://cs.nju.edu.cn/zhouzh/" target="_blank" rel="noopener">Zhi-Hua Zhou (周志华)</a>.</p>
-                <p> I am a recipient of the Outstanding Doctoral Dissertation from the Wu Wenjun Artificial Intelligence Science and Technology Award (granted by the <a href="https://www.caai.cn/">CAAI</a>), <a href="https://scholarship.baidu.com/scholarship/home">Baidu Scholarship</a>, <a href="https://www.microsoft.com/en-us/research/academic-program/fellows-zh-cn/">Microsoft Research Fellowship Nomination</a>, Young Scientist and Technologist Award from <a href="https://www.jscs.org.cn/">Jiangsu Computer Society</a>, Jiangsu Young Talent Support Program, and Suzhou U35 Young Talent Development Program. 
+                <p hidden>I am a recipient of the Outstanding Doctoral Dissertation from the Wu Wenjun Artificial Intelligence Science and Technology Award (granted by the <a href="https://www.caai.cn/">CAAI</a>), <a href="https://scholarship.baidu.com/scholarship/home">Baidu Scholarship</a>, <a href="https://www.microsoft.com/en-us/research/academic-program/fellows-zh-cn/">Microsoft Research Fellowship Nomination</a>, Young Scientist and Technologist Award from <a href="https://www.jscs.org.cn/">Jiangsu Computer Society</a>, Jiangsu Young Talent Support Program, and Suzhou U35 Young Talent Development Program.
                 Our research has been recognized with <a href="https://njuagent.github.io/SymboLLM-FE/index.html">EMNLP 2026 Outstanding Paper Nomination</a>, Best Student Paper Award at the <a href="https://trustagenticai.github.io/AAAI2026/">AAAI 2026 TrustAgent Workshop</a>, and <a href="https://ieeexplore.ieee.org/document/8735810">One of the 100 Outstanding Academic Papers in Natural Sciences in Jiangsu Province 2024</a>.
                 We won the championship in the <a href="https://embodiedbench.github.io/">CVPR 2026 EmbodiedBench Challenge</a> and the Most Innovative Approach award at the <a href="https://neurips25-eai.github.io/">NeurIPS 2025 Embodied Agent Challenge</a>.</p>
               <p>Outside of work, I also enjoy hiking, mountaineering, travel and photography.</p>
@@ -1115,7 +1178,7 @@
             <p>The long-term research goal of our team is to <strong>build AI Agents in both Digital and Physical worlds</strong>, with applications such as <strong>Robotics, Games, Science, Industry, Medicine, Finance, etc</strong>.</p>
             <p style="margin-bottom: 0.35rem;">Our group has two distinctive research directions:</p>
             <ul class="sp-research-list">
-              <li><strong>Neuro-Symbolic Learning.</strong> Just as Lean 4 underpins advances in AI4Math, we aim to build verifiable formal systems that extend to broader worlds, making AI agents more trustworthy and enabling reliable recursive self-improvement (RSI).</li>
+              <li><strong>Neuro-Symbolic Learning.</strong> We aim to improve the reliability of AI agents by integrating LLMs with symbolic methods such as executable programs, logical rules, and formal verification.</li>
               <li><strong>Structured Data Learning.</strong> Beyond text and images, the real world is rich in structured data, such as tabular, time-series, and graph data. We aim to build Tabular Foundation Models and integrate them with LLMs to power agents.</li>
             </ul>
 
@@ -1153,7 +1216,7 @@
                 <div class="highlight-block">
                   <h3><i class="fas fa-brain" aria-hidden="true"></i> Neuro-Symbolic Learning</h3>
                   <ul>
-                    <li>Building <span class="accent-text">executable and verifiable formal systems</span> for the physical world to improve agent reliability.</li>
+                    <li>Exploit symbolic methods such as <span class="accent-text">code, rules, formal verification</span> to improve agent reliability.</li>
                   </ul>
                 </div>
               </div>
@@ -1354,8 +1417,10 @@
 
         // 2. Scroll-Spy for Single-Page Top Masthead Links (override accent-enhancements multi-active)
         function initScrollSpy() {
-          var anchorLinks = Array.from(document.querySelectorAll('.masthead__menu-item a[href^="#"]'));
-          var targets = anchorLinks.map(function (a) {
+          var navLinks = Array.from(document.querySelectorAll('.masthead__menu-item a[href]'));
+          var targets = navLinks.filter(function (a) {
+            return a.getAttribute('href').startsWith('#');
+          }).map(function (a) {
             return document.querySelector(a.getAttribute('href'));
           }).filter(Boolean);
 
@@ -1367,7 +1432,7 @@
             }
             if (activeEl) {
               var id = '#' + activeEl.id;
-              anchorLinks.forEach(function (a) {
+              navLinks.forEach(function (a) {
                 a.classList.toggle('is-active', a.getAttribute('href') === id);
               });
             }
@@ -1404,7 +1469,9 @@
           };
 
           function sortPubLinks(links) {
-            return (links || []).map(function (l, idx) {
+            return (links || []).filter(function (l) {
+              return l.href && l.href.trim() && l.href.trim() !== '#';
+            }).map(function (l, idx) {
               var label = (l.label || '').trim();
               if (label.toLowerCase() === 'huggingface') label = 'Hugging Face';
               var key = label.toLowerCase();
@@ -1417,7 +1484,9 @@
 
           function renderItem(p, showLogo) {
             var sortedLinks = sortPubLinks(p.links);
-            var primaryHref = (sortedLinks[0] && sortedLinks[0].href) ? sortedLinks[0].href : '#';
+            var title = sortedLinks.length
+              ? '<a class="sp-pub-title" href="' + sortedLinks[0].href + '" target="_blank" rel="noopener">' + p.title + '</a>'
+              : '<span class="sp-pub-title">' + p.title + '</span>';
             var venue = (p.badges && p.badges[0]) ? p.badges[0] : String(p.year);
 
             var linksHtml = sortedLinks.map(function (l) {
@@ -1430,7 +1499,7 @@
 
             var textBlock =
               '<div>' +
-                '<a class="sp-pub-title" href="' + primaryHref + '" target="_blank" rel="noopener">' + p.title + '</a>' +
+                title +
                 '<div class="sp-pub-authors">' + p.authorsHtml + '</div>' +
                 '<div class="sp-pub-meta">' +
                   '<span class="sp-pub-venue">' + venue + '</span>' +

@@ -1,0 +1,460 @@
+/* Personal homepage. The Red Coast landscape sits behind the live orbital plot. */
+:root {
+  color-scheme: light;
+  --paper: #f3f7fb;
+  --panel: #eaf1f8;
+  --rule: #d3dfea;
+  --sun: #db6536;
+  --sp-heading: #112d48;
+  --sp-text: #2b4056;
+  --sp-muted: #314e68;
+  --sp-accent: #18588e;
+  --sp-accent-soft: #276698;
+  --sp-accent-dark: #123e67;
+  --sp-accent-bg: #e4eef8;
+  --sp-award: #993628;
+  --header-blue: linear-gradient(90deg,#f3f7fb 13%,#eaf2f9 55%,#c9dced);
+  --header-red: linear-gradient(90deg,#fbf7f2 13%,#f9eee5 55%,#f2cebc);
+  --coast-blue:url(coast-mist.webp?v=ccf028b6);
+  --coast-red:url(coast-vermilion.webp?v=c25b83b1);
+  --sp-font-sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft Yahei', sans-serif;
+  --sp-font-heading: var(--sp-font-sans);
+  --book: 'Times New Roman', Times, 'Songti SC', serif;
+  --site: 1280px;
+  --edge: 15px;
+}
+:root[data-era=chaotic] {
+  --paper: #fbf7f2;
+  --panel: #f6ede6;
+  --rule: #e7d7cd;
+  --sp-heading: #39252a;
+  --sp-text: #403a3c;
+  --sp-muted: #554143;
+  --sp-accent: #993628;
+  --sp-accent-soft: #aa4637;
+  --sp-accent-dark: #7a2d22;
+  --sp-accent-bg: #fae9df;
+}
+:root[data-sky=night] {
+  color-scheme: dark;
+  --paper: #09111f;
+  --panel: #0e1a2c;
+  --rule: #283951;
+  --sun: #ff9262;
+  --sp-heading: #f5f8ff;
+  --sp-text: #ced9eb;
+  --sp-muted: #a3b4d0;
+  --sp-accent: #8cbbff;
+  --sp-accent-soft: #95bdff;
+  --sp-accent-dark: #c4deff;
+  --sp-accent-bg: #162947;
+  --sp-award: #ffac81;
+  --header-blue: linear-gradient(90deg,#09111f 25%,#122842);
+  --header-red: linear-gradient(90deg,#1e1118 25%,#42212a);
+  --coast-blue:url(coast-mist-night.webp?v=0f6d9645);
+  --coast-red:url(coast-vermilion-night.webp?v=8d76ed4a);
+}
+:root[data-sky=night][data-era=chaotic] {
+  --paper:#1e1118;
+  --panel:#2c1b22;
+  --rule:#513039;
+  --sp-heading:#fff6ee;
+  --sp-text:#edd6d1;
+  --sp-muted:#d8b8b1;
+  --sp-accent:#ffad8d;
+  --sp-accent-soft:#e89e89;
+  --sp-accent-dark:#ffd1bb;
+  --sp-accent-bg:#49272b;
+}
+html:root,body.guolz-site.page-home { background:var(--paper) !important; font-size:16px; }
+body.guolz-site.page-home {
+  font-weight:400; overflow-x:clip;
+  background-image:radial-gradient(ellipse 74vw 520px at 100% 450px, var(--panel), transparent) !important;
+}
+/* Do not tween the original page's type sizes, positions or contrast on a theme change. */
+body.guolz-site.page-home :is(h1,h2,h3,h4,b,strong,p,span,a,img,.highlight-block) {
+  transition-property: transform, text-decoration-color !important;
+}
+body.guolz-site.page-home :is(b,strong) { color:var(--sp-heading) !important }
+body.guolz-site.page-home :focus-visible { outline:2px solid var(--sp-accent); outline-offset:3px }
+body.guolz-site.page-home .masthead {
+  background:var(--header-blue) !important;
+  isolation:isolate;
+  border-color:var(--rule) !important;
+  box-shadow:none !important;
+  animation:none;
+}
+body.guolz-site.page-home .masthead::before,
+#main .observatory::before, #main .observatory::after, #main .coast-horizon {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+}
+body.guolz-site.page-home .masthead::before { background:var(--header-red); opacity:0 }
+:root[data-era=chaotic] body.guolz-site.page-home .masthead::before,
+:root[data-era=chaotic] #main .observatory::after { opacity:1 }
+body.guolz-site.page-home .masthead .greedy-nav { background:transparent !important }
+body.guolz-site.page-home .masthead__inner-wrap {
+  max-width:var(--site) !important;
+  margin:auto;
+  padding:12px var(--edge) !important;
+  gap:0;
+  min-height:68px;
+}
+body.guolz-site.page-home .masthead__brand {
+  font-size:21px;
+  letter-spacing:-.04em;
+  color:var(--sp-heading) !important;
+  margin-right:clamp(16px,3vw,44px);
+}
+/* Keep the team link visible when the section links collapse. */
+body.guolz-site.page-home .masthead__inner-wrap .masthead__group {
+  flex:none; display:inline-flex; align-items:center; gap:6px;
+  min-height:36px; padding:0 14px; margin-left:clamp(14px,1.65vw,24px);
+  font-size:15px; line-height:1.2; font-weight:600; white-space:nowrap;
+  background:var(--sp-accent); color:var(--paper) !important;
+  border-radius:6px; text-decoration:none;
+}
+body.guolz-site.page-home .masthead__group:is(:hover,:focus-visible) {
+  background:var(--sp-accent-dark); text-decoration:none;
+}
+body.guolz-site.page-home .greedy-nav { min-width:0; min-height:36px }
+body.guolz-site.page-home .greedy-nav .visible-links { flex:none }
+body.guolz-site.page-home .greedy-nav .visible-links a {
+  margin:0 clamp(8px, .9vw, 14px);
+  font-size:15px;
+}
+body.guolz-site.page-home .masthead__menu-item a:not(.is-active):not(:hover) { color:var(--sp-text) !important }
+body.guolz-site.page-home .greedy-nav .visible-links a:after { display:block; bottom:0 }
+body.guolz-site.page-home .greedy-nav .hidden-links {
+  margin-top:7px; min-width:176px; background:var(--paper); border-color:var(--rule);
+  max-height:75vh; overflow-y:auto; box-shadow:0 8px 22px #11213a18;
+}
+body.guolz-site.page-home .greedy-nav .hidden-links li { border-color:var(--rule) }
+body.guolz-site.page-home .greedy-nav .hidden-links:before,
+body.guolz-site.page-home .greedy-nav .hidden-links:after { display:none }
+body.guolz-site.page-home .greedy-nav button { background-color:transparent !important; padding:0 6px }
+.greedy-nav button .navicon,.greedy-nav button .navicon::before,.greedy-nav button .navicon::after {
+  width:21px; height:2px; background-color:var(--sp-heading);
+}
+.greedy-nav button.close .navicon { background-color:transparent }
+.greedy-nav button:not(.close) .navicon::before { top:-6px }
+.greedy-nav button:not(.close) .navicon::after { bottom:-6px }
+.greedy-nav button.close .navicon::before,.greedy-nav button.close .navicon::after { width:21px }
+body.guolz-site.page-home .orbit-button, #main .star-point {
+  border:none; background:none; margin:0; display:inline-flex; align-items:center;
+  justify-content:center; color:var(--sp-muted); padding:0;
+  cursor:pointer; line-height:1; flex:none; height:36px; min-width:34px;
+  appearance:none; touch-action:manipulation;
+}
+body.guolz-site.page-home .orbit-button:is(:hover,:focus-visible) { color:var(--sp-accent) }
+body.guolz-site.page-home .orbit-logo { margin:0 12px 0 -4px; color:var(--sp-accent) }
+.orbit-logo svg { transform:rotate(0); transition:transform .45s }
+.orbit-logo:hover svg { transform:rotate(-12deg) }
+body.guolz-site.page-home .orbit-logo[data-era=chaotic] { color:var(--sun) }
+body.guolz-site.page-home .sky-toggle { margin-left:18px; color:var(--sp-heading); border-radius:50% }
+body.guolz-site.page-home .sky-toggle:hover { background:var(--sp-accent-bg) }
+.sky-toggle[aria-pressed=false] svg:last-child, .sky-toggle[aria-pressed=true] svg:first-child,
+.orbit-play:not([data-paused]) svg:last-child,.orbit-play[data-paused] svg:first-child { display:none }
+
+/* Preserve the original 1008px reading column. The grid owns the entire gutter. */
+body.guolz-site #main {
+  display:grid;
+  grid-template-columns:202px minmax(0,1fr);
+  gap:40px;
+  margin:0 auto;
+  max-width:var(--site);
+  padding:0 var(--edge);
+  animation:none;
+}
+#main::after { display:none }
+#main :is(.page,.page__inner-wrap,.page__content,.sidebar) {
+  display:block; min-width:0; width:auto; float:none; margin:0; padding:0;
+}
+#main .sidebar {
+  position:sticky; top:69px; align-self:start;
+  max-height:calc(100dvh - 69px);
+  overflow:auto; scrollbar-width:none; transform:none;
+}
+#main .sidebar::-webkit-scrollbar { display:none }
+#main .sidebar .profile_box { text-align:left; padding:34px 0 12px }
+#main .sidebar .author__avatar { justify-content:start; margin:0 0 21px }
+#main .sidebar .author__avatar img {
+  width:clamp(146px,13vw,184px); height:auto; max-width:95%;
+  aspect-ratio:1; margin:0; border-radius:3px; box-shadow:none;
+}
+:root:not([data-sky=night]) #main .sidebar .author__avatar { background:var(--paper) }
+:root:not([data-sky=night]) #main .sidebar .author__avatar img { mix-blend-mode:multiply }
+:root[data-sky=night] #main .sidebar .author__avatar {
+  width:fit-content !important; max-width:100%;
+  background:linear-gradient(155deg,#cee7ff,#b8c9da 55%,#6384a8);
+  border-radius:3px;
+}
+:root[data-sky=night][data-era=chaotic] #main .sidebar .author__avatar {
+  background:linear-gradient(155deg,#ffe9d2,#efc5ac 55%,#aa7967);
+}
+:root[data-sky=night] #main .sidebar .author__avatar img {
+  max-width:100%; mix-blend-mode:multiply;
+}
+#main .sidebar .author__content { text-align:left }
+#main .sidebar .author__name {
+  font:700 27px/1.18 var(--sp-font-sans) !important; letter-spacing:-.045em;
+  color:var(--sp-heading) !important;
+}
+#main .sidebar .author__cn-name { color:var(--sp-heading) !important; font-size:19px; letter-spacing:.1em; margin:.35rem 0 1rem }
+#main .sidebar .author__role { font-size:16px; font-weight:500 }
+#main .sidebar .author__links-block { margin:17px 0 }
+#main .sidebar .author__links-block p { font-size:14px; margin-bottom:7px }
+#main .sidebar .author__links-block a { font-weight:400 }
+#main .sidebar .author__contact p { font-size:14px }
+#main .sidebar .sp-profile-icons { justify-content:flex-start; gap:6px; margin:12px 0 0 -4px }
+#main .coast { position:relative; width:min(100%,238px); margin:24px 0 0; aspect-ratio:2 }
+#main .coast img { width:100%; height:auto; display:block; border-radius:0 }
+:root:not([data-sky=night]) #main .coast img:nth-child(2),
+:root[data-sky=night] #main .coast img:first-child { display:none }
+#main .coast i { position:absolute; top:15.62%; left:47.69%; pointer-events:none; border-radius:50%; width:20px; height:20px; opacity:0; border:1px solid var(--sun) }
+#main .coast.sending i { animation:transmit 1.6s ease-out }
+#main .coast i:nth-of-type(2) { animation-delay:.25s }
+#main .coast i:nth-of-type(3) { animation-delay:.5s }
+@keyframes transmit { 0% { transform:translate(-50%,-50%) scale(.1);opacity:1 } 100% { transform:translate(-50%,-50%) scale(4);opacity:0 } }
+#main .sidebar .copy-address { font:inherit !important; color:inherit; height:auto; min-width:0 }
+#main .sidebar .copy-address:hover { text-decoration:underline; color:var(--sp-accent) }
+
+/* The drawing and its controls stay out of the way of the academic copy. */
+#main .observatory {
+  display:grid; grid-template-columns:46% minmax(0,1fr); align-items:center;
+  position:relative;
+  padding:10px 0 clamp(72px,6vw,84px);
+  margin:0 0 18px;
+  isolation:isolate;
+  container-type:inline-size;
+}
+#main .observatory::before, #main .observatory::after, #main .coast-horizon {
+  right:calc(-1 * var(--edge) - max(0px, (100vw - var(--site)) / 2));
+  --coast-span:max(150cqw,100%);
+}
+#main .observatory::before, #main .observatory::after {
+  background-position:left top;
+  background-size:var(--coast-span) 100%;
+  background-repeat:no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 21cqw),
+             linear-gradient(#000 89%,transparent);
+  mask-composite:intersect;
+}
+#main .observatory::before { background-image:var(--coast-blue) }
+#main .observatory::after { background-image:var(--coast-red); opacity:0 }
+:root[data-sky=night] #main .observatory::before,
+:root[data-sky=night] #main .observatory::after { image-rendering:pixelated }
+/* Coordinates from render-coast.cjs include the sky beyond the reading column. */
+#main .coast-horizon { z-index:0; overflow:clip }
+#main .red-coast {
+  --pivot-x:.304128; --pivot-y:69.3106%;
+  --dish-light:#e5f5ff; --dish-mid:#7294b4; color:#263f5d;
+  position:absolute; overflow:visible; pointer-events:none;
+  left:calc(var(--coast-span) * var(--pivot-x)); top:var(--pivot-y);
+  width:clamp(62px,9cqw,92px); height:auto; transform:translate(-50%,-50%);
+}
+:root[data-era=chaotic] #main .red-coast {
+  --dish-light:#ffe7cb; --dish-mid:#c88770; color:#522d35;
+}
+:root[data-sky=night] #main .red-coast { --pivot-x:.302199; --pivot-y:56.9806% }
+:root[data-sky=night] #main .coast-ray { opacity:.82 }
+.orbit-intro { position:relative; z-index:1; padding:26px 0 20px; pointer-events:none }
+.orbit-kicker {
+  font-size:12px; display:flex; align-items:center; gap:10px;
+  font-weight:650; letter-spacing:.16em; text-transform:uppercase; color:var(--sp-accent);
+}
+.orbit-kicker::before { content:""; width:25px; height:2px; background:currentColor }
+#main #orbit-heading {
+  margin:17px 0 15px; font-family:var(--book) !important; font-size:clamp(32px,5.14cqw,56px);
+  letter-spacing:-.045em; font-weight:600; line-height:1.04; color:var(--sp-heading) !important;
+}
+#main .orbit-intro p { margin:0; font-size:clamp(15px,1.77cqw,18px); color:var(--sp-muted) !important; max-width:44cqw; line-height:1.56; text-wrap:balance }
+.orbit-controls { margin-top:19px; display:flex; align-items:center; pointer-events:auto; width:fit-content; gap:4px }
+#main .orbit-controls [data-era] {
+  font-size:14px; font-weight:500; letter-spacing:.04em; padding:0 11px;
+  gap:8px; border-radius:6px;
+}
+#main .orbit-controls [data-era]::before {
+  content:""; display:block; width:7px; height:7px; border-radius:50%; background:#19639f;
+}
+#main .orbit-controls [data-era=chaotic]::before { background:var(--sun) }
+#main .orbit-controls [aria-pressed=true] { background:var(--sp-accent-bg); color:var(--sp-accent); font-weight:600 }
+#main .orbit-controls [data-era=chaotic][aria-pressed=true] { color:var(--sp-award); background:color-mix(in srgb,var(--sun) 10%,var(--paper)) }
+#main .orbit-controls button:hover { background:var(--panel) }
+#main .orbit-controls .orbit-play { margin-left:9px; position:relative }
+#main .orbit-play::before { content:''; height:16px; width:1px; background:var(--rule); position:absolute; left:-5px }
+.sky-plot { position:relative; min-width:0; height:clamp(259px,32cqw,350px); width:100%; touch-action:pan-y }
+@media(min-width:701px) {
+  /* Keep the nearest point of the figure eight clear of the telescope feed. */
+  #main .sky-plot { justify-self:end; width:96% }
+}
+.sky-plot canvas { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none }
+#main .star-point {
+  position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%;
+  transition:none; cursor:crosshair; -webkit-tap-highlight-color:transparent;
+}
+#main .star-point:focus:not(:focus-visible) { outline:none }
+#star-data {
+  position:absolute; z-index:2; pointer-events:none; width:184px;
+  background:var(--paper); color:var(--sp-text); border:1px solid var(--rule);
+  box-shadow:0 6px 24px #0c204314; border-radius:6px;
+  padding:9px 12px; font:12px/1.65 ui-monospace,Menlo,monospace;
+  white-space:pre; font-variant-numeric:tabular-nums;
+}
+#star-data[hidden] { display:none }
+body.guolz-site #main .page__content > h1[id] {
+  font:600 31px/1.2 var(--book) !important;
+  color:var(--sp-heading) !important; letter-spacing:-.025em;
+  border-color:var(--rule); margin-bottom:16px; scroll-margin-top:86px;
+}
+body.guolz-site #main .page__content > h1#about-me {
+  display:flex; align-items:center; gap:18px; margin-top:0; border:none; padding:0;
+}
+#main #about-me::after { content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--rule),transparent) }
+#main .about-me-intro > p { margin:0 0 13px; padding:0; font-size:16px; line-height:1.68; text-wrap:pretty }
+#main .recruit { border-color:var(--rule) }
+body.guolz-site #main .recruit p { color:var(--sp-muted) !important }
+#main .research-directions .highlight-block,
+#main .research-directions .highlight-block:hover {
+  border:none !important; background:var(--panel) !important;
+  box-shadow:none !important; border-radius:3px; transform:none;
+}
+#main .research-directions .highlight-block::before { display:none }
+#main .research-directions .highlight-block h3 { white-space:normal; line-height:1.45 }
+#main .research-directions .highlight-block li { font-size:14px }
+#main .news-scroll-progress { background:var(--rule) }
+#main .news-scroll-progress__thumb { background:var(--sp-accent-soft) }
+#main .sp-pub-tabs { column-gap:clamp(14px,1.7vw,28px); align-items:flex-end; border-bottom:1px solid var(--rule); width:100% }
+#main .sp-pub-tabs .sp-pub-tab {
+  margin:0; padding:5px 0 9px; border-radius:0; font-size:15px;
+  font-weight:400; border:0; border-bottom:2px solid transparent; background:none; color:var(--sp-text) !important;
+}
+#main .sp-pub-tab:is(.is-active,:hover) { color:var(--sp-accent) !important; border-color:var(--sp-accent); background:none }
+#main .sp-pub-tabs .sp-pub-tab.is-active { font-weight:600 }
+#main .sp-pub-item, #main .sp-pub-logo { border-color:var(--rule) }
+#main .sp-pub-title { font-family:var(--book); font-size:19px; line-height:1.25; letter-spacing:-.015em }
+#main .sp-pub-authors { font-size:14px; font-weight:400; color:var(--sp-muted) !important }
+#main .sp-pub-logo-placeholder { background:var(--panel) }
+body.guolz-site.page-home footer { background:var(--panel) !important; border-color:var(--rule) }
+body.guolz-site.page-home footer p { color:var(--sp-muted) !important }
+@media(max-width:1120px) {
+  #main .research-directions { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #main .orbit-intro { padding:16px 0 }
+  #main .orbit-controls { gap:0 }
+  #main .orbit-controls [data-era] { padding:0 8px }
+}
+@media(max-width:984px) {
+  body.guolz-site #main { display:block }
+  #main .sidebar { position:static; max-height:none; overflow:visible }
+  #main .page { border:0; padding:0 }
+  #main .sidebar .profile_box { display:grid !important; grid-template-columns:auto 1fr; column-gap:22px; align-items:center; padding:25px 0; border-bottom:1px solid var(--rule) }
+  #main .sidebar .author__avatar { grid-row:span 2; margin:0 }
+  #main .sidebar .author__avatar img { width:140px }
+  #main .sidebar .author__content { display:grid !important; grid-template-columns:1fr 1.4fr; column-gap:18px }
+  #main .sidebar .author__links-block { grid-column:2; grid-row:1 / span 3; margin:0 }
+  #main .sidebar .author__contact { grid-column:2; grid-row:4 / span 2 }
+  #main .sidebar .author__role,#main .sidebar .author__cn-name { margin:4px 0 }
+  #main .sidebar .sp-profile-icons { grid-column:2; margin:0 }
+  #main .coast { display:none }
+  #main .observatory::before, #main .observatory::after {
+    mask-image:linear-gradient(90deg,transparent,#000 22cqw),
+               linear-gradient(transparent,#000 12% 89%,transparent);
+  }
+}
+@media(max-width:700px) {
+  :root { --coast-blue:url(coast-mist-mobile.webp?v=f12e8bee); --coast-red:url(coast-vermilion-mobile.webp?v=5ef582d7) }
+  :root[data-sky=night] { --coast-blue:url(coast-mist-night-mobile.webp?v=b4d906d3); --coast-red:url(coast-vermilion-night-mobile.webp?v=cfb94f67) }
+  body.guolz-site.page-home .masthead__inner-wrap { min-height:58px; padding-block:9px !important }
+  body.guolz-site.page-home .masthead__brand { font-size:18px; margin-right:10px }
+  body.guolz-site.page-home .masthead__inner-wrap .masthead__group {
+    margin-left:8px; min-height:34px; padding:0 10px; font-size:14px; gap:4px;
+  }
+  body.guolz-site.page-home .orbit-logo { margin-right:7px }
+  .orbit-logo svg { width:38px }
+  body.guolz-site.page-home .sky-toggle { margin-left:6px }
+  #main .sidebar .profile_box { padding:22px 0 15px; grid-template-columns:100px 1fr; gap:0 15px }
+  #main .sidebar .author__avatar { grid-row:1; align-self:start }
+  #main .sidebar .author__avatar img { width:100% }
+  #main .sidebar .author__content { display:contents !important }
+  #main .sidebar .author__name { font-size:22px !important; align-self:start }
+  #main .sidebar .author__name, #main .sidebar .author__cn-name,#main .sidebar .author__role { grid-column:2; grid-row:1 }
+  #main .sidebar .author__cn-name { font-size:16px; margin:30px 0 0; align-self:start }
+  #main .sidebar .author__role { margin:54px 0 0; font-size:14px; line-height:1.45; align-self:start }
+  #main .sidebar .author__contact { grid-column:1/-1; grid-row:2; display:flex; flex-wrap:wrap; gap:0 15px; margin-top:13px }
+  #main .sidebar .author__links-block { grid-column:1/-1; grid-row:3; margin:5px 0; line-height:1.25 }
+  #main .sidebar .author__links-block p { display:inline; font-size:12px; line-height:1.3 }
+  #main .sidebar .author__links-block p+p::before { content:' · '; color:var(--sp-muted) }
+  #main .sidebar .sp-profile-icons { grid-column:1/-1; margin-top:4px }
+  #main .sidebar .author__contact p { font-size:13px }
+  #main .sidebar .author__avatar { grid-column:1 }
+  #main .observatory {
+    --sky-height:clamp(246px,71vw,425px);
+    display:flex; flex-direction:column; align-items:stretch; padding:8px 0 0; margin-bottom:17px;
+  }
+  #main .orbit-intro { padding:13px 0 0 }
+  #main #orbit-heading { font-size:clamp(29px,10.6cqw,42px); margin:10px 0 }
+  #main .orbit-intro p { max-width:460px }
+  #main .orbit-controls { margin-top:12px }
+  #main .observatory::before, #main .observatory::after, #main .coast-horizon {
+    top:auto; left:calc(-1 * var(--edge)); height:var(--sky-height); --coast-span:100%;
+  }
+  #main .observatory::before, #main .observatory::after {
+    mask-image:linear-gradient(transparent,#000 11% 90%,transparent);
+  }
+  #main .red-coast { --pivot-x:.166; --pivot-y:77.7341%; width:clamp(35px,10vw,64px) }
+  :root[data-sky=night] #main .red-coast { --pivot-x:.162148; --pivot-y:66.8935% }
+  #main .sky-plot {
+    --stacked:1;
+    height:calc(var(--sky-height) * .636);
+    margin:calc(var(--sky-height) * .085) 0 calc(var(--sky-height) * .279);
+  }
+  #main .about-me-intro > p { font-size:15px }
+  #main .sp-pub-tabs .sp-pub-tab { font-size:14px }
+  #main .sp-pub-item { overflow-wrap:anywhere }
+  #main .research-directions { grid-template-columns:1fr }
+}
+@media(min-width:701px) and (max-width:984px) {
+  #main .sidebar .author__avatar { grid-row:1; grid-column:1; align-self:start }
+  #main .sidebar .coast { display:block; grid-column:1; grid-row:2; margin:0; width:125px }
+  #main .sidebar .sp-profile-icons { grid-row:2; align-self:start }
+}
+@media(max-width:700px) {
+  #main .sidebar .profile_box { position:relative }
+  #main .sidebar .sp-profile-icons { margin-top:9px }
+  #main .sidebar .coast { display:block; position:absolute; bottom:5px; right:0; margin:0; width:min(29vw,110px) }
+}
+@media(max-width:570px) {
+  body.guolz-site.page-home .greedy-nav { width:54px; margin-left:auto }
+  body.guolz-site.page-home .greedy-nav .hidden-links { right:-68px }
+  body.guolz-site.page-home .greedy-nav button { padding-inline:10px }
+  body.guolz-site.page-home .masthead__brand { margin-right:0 }
+}
+@media(max-width:410px) {
+  body.guolz-site.page-home .masthead__inner-wrap { padding-inline:8px !important }
+  body.guolz-site.page-home .masthead__brand { font-size:clamp(15px,4.4vw,18px) }
+  body.guolz-site.page-home .orbit-logo { margin-right:2px }
+  body.guolz-site.page-home .sky-toggle { margin-left:0 }
+  body.guolz-site.page-home .masthead__inner-wrap .masthead__group {
+    padding-inline:8px; margin-left:4px; font-size:clamp(13px,3.6vw,14px);
+  }
+}
+@media(max-width:355px) {
+  body.guolz-site.page-home .masthead__group svg { display:none }
+  body.guolz-site.page-home .masthead .orbit-button { min-width:38px }
+  #main .sidebar .coast { width:76px }
+}
+@media(pointer:coarse) {
+  body.guolz-site.page-home .orbit-button { min-height:44px; min-width:44px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.guolz-site.page-home .masthead::before, #main .observatory::after { transition:opacity .65s ease }
+  body.guolz-site.page-home { transition:background-color .65s ease }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:root { scroll-behavior:auto }
+  #main *, .orbit-logo svg { transition:none !important; animation:none !important }
+}
+@media print {
+  .sky-toggle,.orbit-controls,.orbit-logo,#star-data { display:none !important }
+  #main .page { border-left:0; padding:0 }
+  body.guolz-site #main { display:block }
+}
