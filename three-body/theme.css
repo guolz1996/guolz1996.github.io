@@ -27,16 +27,8 @@
 
 .star-core { fill: #fff }
 .glint-left { transform: translateX(3.6%) }
-.glint-right { transform: translateX(-3.3%); --cycle: 7.3s -2s }
-.glint-middle { transform: translateX(8.3%); --cycle: 6.6s -4s }
-.glint-high { --cycle: 8.5s -6s }
-.glint-low { --cycle: 5.1s -1s }
-.twinkling > use[href="#star-glint"] {
-  animation: star-twinkle var(--cycle, 5.8s) ease-in-out infinite;
-}
-@keyframes star-twinkle {
-  48% { opacity: .24 }
-}
+.glint-right { transform: translateX(-3.3%) }
+.glint-middle { transform: translateX(8.3%) }
 .sky-east { transform-origin: 100% 14% }
 .sky-west { transform-origin: 0 87% }
 :root[data-era="chaotic"] .starfield {

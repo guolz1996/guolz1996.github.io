@@ -1,4 +1,4 @@
-// Keep one sky outside <main>. The same seed also aligns the stars
+// Keep one static sky outside <main>. The same seed also aligns the stars
 // on direct visits and article pages. Group points by magnitude in four paths.
 (function renderStarfield() {
   'use strict';
@@ -53,69 +53,11 @@
       <use class="glint-left" href="#star-glint" y="19%"/>
       <use class="glint-right" href="#star-glint" x="100%" y="74%" opacity=".86"/>
       <use class="glint-middle" href="#star-glint" y="49%" opacity=".6"/>
-      <use class="glint-high" href="#star-glint" x="83%" y="11%" opacity=".68"/>
-      <use class="glint-low" href="#star-glint" x="14%" y="92%" opacity=".72"/>
+      <use href="#star-glint" x="83%" y="11%" opacity=".68"/>
+      <use href="#star-glint" x="14%" y="92%" opacity=".72"/>
       <use class="sky-east" href="#sky-east" x="100%" y="14%"/>
       <use class="sky-west" href="#sky-west" y="87%"/>
     </svg>`);
-
-  // Keep the initial paint static. Only the five glints and one reusable
-  // meteor ever move. The dust pattern and orbital chart never animate.
-  function startMotion() {
-    const sky = document.querySelector('.starfield');
-    const connection = navigator.connection;
-    if (!sky.animate || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
-    const still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print');
-    let timer, meteor, flight;
-    let fromRight = true;
-
-    function shoot() {
-      if (!meteor) {
-        sky.insertAdjacentHTML('beforeend', `
-          <linearGradient id="meteor-tail">
-            <stop stop-color="currentColor"/>
-            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-          </linearGradient>
-          <g class="meteor" fill="currentColor" opacity="0">
-            <path d="M0-1L116 0L0 1Z" fill="url(#meteor-tail)"/>
-            <circle r="12" fill="url(#star-halo)"/>
-            <circle r="2"/>
-            <circle r="1" class="star-core"/>
-          </g>`);
-        meteor = sky.querySelector('.meteor');
-      }
-      // On phones the landscape moves below the heading. Keep the trail above it.
-      const narrow = innerWidth <= 760;
-      const scale = Math.min(1, innerWidth / 690, innerHeight / 680);
-      const x = fromRight ? '100%' : 165 * scale + 'px';
-      const y = fromRight
-        ? (narrow ? 14 : 65) + Math.random() * 9
-        : 24 + Math.random() * (narrow ? 10 : 39);
-      const origin = `translate(${x}, ${y}%) rotate(-${27 + Math.random() * 11}deg) scale(${scale})`;
-      flight = meteor.animate({
-        transform: [origin + ' translateX(0px)', origin + ' translateX(-216px)'],
-        opacity: [0, .95, .8, 0]
-      }, 1350);
-      fromRight = !fromRight;
-      timer = setTimeout(shoot, 18000 + Math.random() * 14000);
-    }
-
-    function sync() {
-      const active = !document.hidden && !still.matches && !sky.hasAttribute('data-paused');
-      sky.classList.toggle('twinkling', active);
-      clearTimeout(timer);
-      flight?.cancel();
-      if (active) timer = setTimeout(shoot, 5500 + Math.random() * 2200);
-    }
-    document.addEventListener('visibilitychange', sync);
-    still.addEventListener('change', sync);
-    new MutationObserver(sync).observe(sky, { attributeFilter: ['data-paused'] });
-    sync();
-  }
-  // Leave the load event and the first render free for the page content.
-  function afterLoad() { setTimeout(startMotion, 400); }
-  if (document.readyState === 'complete') afterLoad();
-  else window.addEventListener('load', afterLoad, { once: true });
 })();
 (function () {
   'use strict';
@@ -286,8 +228,6 @@
     const theme = managed ? null : one('.sky-toggle');
     const play = one('.orbit-play');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const sky = one('.starfield');
-    const shouldPause = () => reduce.matches || !!sky?.hasAttribute('data-paused');
     const trace = document.createElement('canvas');
     const pen = trace.getContext('2d');
     const night = () => root.dataset.sky === 'night';
@@ -295,7 +235,7 @@
     let system, history, sample, maxSamples;
     let era = managed && root.dataset.era === 'chaotic' ? 'chaotic' : 'stable';
     let width, height, zoom, screenScale, tilt, stacked, selected = -1;
-    let paused = shouldPause(), visible = false, anim = 0, last = null, remainder = 0, elapsed = 0;
+    let paused = reduce.matches, visible = false, anim = 0, last = null, remainder = 0, elapsed = 0;
     let inspectBy = '', needsTrace = true;
     let sprites;
     function record() {
@@ -469,14 +409,10 @@
     listen(document, 'pointerdown',e=>{if(selected>=0&&!e.target.closest('.star-point'))inspect(-1)});
     listen(document, 'keydown',e=>{if(e.key==='Escape' && selected>=0)inspect(-1)});
     listen(document, 'visibilitychange',schedule);
-    listen(play, 'click',()=>{
-      paused=!paused;
-      sky?.toggleAttribute('data-paused', paused);
-      schedule();
-    });
+    listen(play, 'click',()=>{paused=!paused;schedule()});
     listen(one('.orbit-reset'), 'click',()=>reset(era));
     for(const b of eraButtons)listen(b, 'click',()=>{if(era!==b.dataset.era)reset(b.dataset.era)});
-    const motionChange=()=>{paused=shouldPause(); schedule()};
+    const motionChange=()=>{paused=reduce.matches; schedule()};
     listen(reduce, 'change',motionChange);
     function applyTheme(){
       if(antenna) antenna.resize();
