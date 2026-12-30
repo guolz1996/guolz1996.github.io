@@ -1,3 +1,65 @@
+/* The chart stays behind the paper, with stronger light at the two horizons. */
+.starfield {
+  --haze: #76b6ef52;
+  --halo: #aaa4f53b;
+  --star-edge: max(0px, 50% - 624px);
+  --star-quiet: max(14%, 50% - 507px);
+  --star-zenith: #0008;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  color: #3479af;
+  opacity: .8;
+  background:
+    radial-gradient(ellipse 43% 55% at 104% 22%, var(--haze), transparent),
+    radial-gradient(ellipse 40% 46% at 82% 0%, var(--halo), transparent),
+    radial-gradient(ellipse 36% 52% at -3% 80%, var(--haze), transparent),
+    radial-gradient(ellipse 30% 48% at 1% 112%, var(--halo), transparent);
+  mask-image:
+    linear-gradient(to right, black var(--star-edge), #0002 var(--star-quiet),
+                    #0002 calc(100% - var(--star-quiet)), black calc(100% - var(--star-edge))),
+    linear-gradient(to bottom, var(--star-zenith), transparent 28%);
+}
+
+.star-core { fill: #fff }
+.glint-left { transform: translateX(3.6%) }
+.glint-right { transform: translateX(-3.3%) }
+.glint-middle { transform: translateX(8.3%) }
+.sky-east { transform-origin: 100% 14% }
+.sky-west { transform-origin: 0 87% }
+:root[data-era="chaotic"] .starfield {
+  --haze: #ee896555;
+  --halo: #efa65547;
+  color: #b45135;
+}
+:root[data-sky="night"] .starfield {
+  --haze: #2972b582;
+  --halo: #6650ab59;
+  color: #a6daff;
+  opacity: 1;
+}
+:root[data-sky="night"][data-era="chaotic"] .starfield {
+  --haze: #b23e3780;
+  --halo: #ab477455;
+  color: #ffd1ae;
+}
+@media (max-width: 1350px) {
+  .sky-east { transform: translateX(46px) scale(.75) }
+  .sky-west { transform: translateX(-30px) scale(.75) }
+}
+@media (max-width: 760px) {
+  .starfield { --star-quiet: 10%; --star-zenith: #0005; opacity: .7 }
+  :root[data-sky="night"] .starfield { opacity: .8 }
+  .sky-east { transform: translateX(29px) scale(.48) }
+  .sky-west { transform: translateX(-21px) scale(.48) }
+}
+@media print, (forced-colors: active) {
+  .starfield { display: none }
+}
 /* Personal homepage. The Red Coast landscape sits behind the live orbital plot. */
 :root {
   color-scheme: light;
@@ -68,8 +130,28 @@
 }
 html:root,body.guolz-site.page-home { background:var(--paper) !important; font-size:16px; }
 body.guolz-site.page-home {
-  font-weight:400; overflow-x:clip;
-  background-image:radial-gradient(ellipse 74vw 520px at 100% 450px, var(--panel), transparent) !important;
+  font-weight:400; overflow-x:clip; isolation:isolate;
+}
+/* The profile grid is wider than the lab's. Keep the sticky sidebar legible. */
+.page-home .starfield {
+  --glint-inset:clamp(8px, (100vw - var(--site)) / 4 + 7px, 62px);
+  --star-edge:max(0px,50% - 657px);
+  --star-quiet:max(10%,50% - 558px);
+  --star-zenith:#0005;
+}
+.page-home .glint-left { transform:translateX(var(--glint-inset)) scale(var(--glint-scale,1)) }
+.page-home .glint-right { transform:translateX(calc(-1 * var(--glint-inset))) scale(var(--glint-scale,1)) }
+.page-home .glint-middle { transform:translateX(calc(var(--glint-inset) * 1.3)); opacity:.4 }
+@media (max-width:1310px) {
+  .page-home :is(.glint-left,.glint-right) { transform-box:fill-box; transform-origin:center; --glint-scale:.68 }
+  .page-home .glint-middle { display:none }
+}
+@media (min-width:761px) {
+  .page-home .sky-east { transform:translateX(clamp(0px,735px - 50vw,50px)) scale(.84) }
+  .page-home .sky-west { transform:translateX(clamp(-38px,50vw - 735px,-14px)) scale(.82) }
+}
+@media (max-width:760px) {
+  .page-home .starfield { --star-quiet:8%; --star-zenith:#0003 }
 }
 /* Do not tween the original page's type sizes, positions or contrast on a theme change. */
 body.guolz-site.page-home :is(h1,h2,h3,h4,b,strong,p,span,a,img,.highlight-block) {
@@ -335,7 +417,11 @@ body.guolz-site #main .recruit p { color:var(--sp-muted) !important }
 #main .sp-pub-title { font-family:var(--book); font-size:19px; line-height:1.25; letter-spacing:-.015em }
 #main .sp-pub-authors { font-size:14px; font-weight:400; color:var(--sp-muted) !important }
 #main .sp-pub-logo-placeholder { background:var(--panel) }
-body.guolz-site.page-home footer { background:var(--panel) !important; border-color:var(--rule) }
+body.guolz-site.page-home footer {
+  background:var(--panel) !important;
+  background:color-mix(in srgb,var(--panel) 72%,transparent) !important;
+  border-color:var(--rule);
+}
 body.guolz-site.page-home footer p { color:var(--sp-muted) !important }
 @media(max-width:1120px) {
   #main .research-directions { grid-template-columns:repeat(2,minmax(0,1fr)) }
